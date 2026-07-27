@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Certificate Generator</title>
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="admin-shell">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <a class="brand-mark" href="index.html" aria-label="Certificate Generator">
+        <span class="brand-icon"><i class="bi bi-award-fill"></i></span>
+        <span class="brand-copy">
+          <span class="brand-title">CertGen</span>
+          <span class="brand-subtitle">Education Fair</span>
+        </span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon"><i class="bi bi-speedometer2"></i></span><span class="nav-text">Dashboard</span></a>
+      <a class="nav-link" href="students.html"><span class="nav-icon"><i class="bi bi-people"></i></span><span class="nav-text">Students</span></a>
+      <a class="nav-link" href="template.html"><span class="nav-icon"><i class="bi bi-file-earmark-image"></i></span><span class="nav-text">Certificate Template</span></a>
+      <a class="nav-link" href="generate.html"><span class="nav-icon"><i class="bi bi-arrow-down-circle"></i></span><span class="nav-text">Generate &amp; Download</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      <span class="sidebar-footer-text">Education Fair 2026</span>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <nav class="navbar admin-navbar navbar-expand bg-white">
+      <div class="container-fluid px-3 px-lg-4">
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-actions ms-auto">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+            <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="dashboard-content">
+      <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+          <div class="page-heading-copy">
+            <span class="page-icon"><i class="bi bi-speedometer2"></i></span>
+            <div>
+              <p class="eyebrow mb-1">Overview</p>
+              <h1 class="h3 mb-1">Dashboard</h1>
+              <p class="text-muted mb-0">Bulk certificate generator for Education Fair participation.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="row g-3 mt-1" aria-label="Status metrics">
+          <div class="col-12 col-sm-6 col-xl-4">
+            <article class="metric-card metric-primary">
+              <div class="metric-top"><span class="metric-label">Students Loaded</span><span class="metric-icon"><i class="bi bi-people"></i></span></div>
+              <div class="metric-value" id="dash-student-count">0</div>
+              <div class="metric-meta"><span>from Excel / CSV</span></div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <article class="metric-card metric-success">
+              <div class="metric-top"><span class="metric-label">Template Ready</span><span class="metric-icon"><i class="bi bi-file-earmark-check"></i></span></div>
+              <div class="metric-value" id="dash-template-status">No</div>
+              <div class="metric-meta"><span>PDF uploaded</span></div>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-4">
+            <article class="metric-card metric-warning">
+              <div class="metric-top"><span class="metric-label">Last Generated</span><span class="metric-icon"><i class="bi bi-award"></i></span></div>
+              <div class="metric-value" id="dash-last-gen">—</div>
+              <div class="metric-meta"><span>certificates</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel mt-3">
+          <div class="panel-header">
+            <div>
+              <h2 class="h5 mb-1 section-title"><i class="bi bi-lightning-charge"></i><span>Quick Start</span></h2>
+              <p class="text-muted mb-0">Follow these three steps to generate all certificates.</p>
+            </div>
+          </div>
+          <div class="row g-3 p-3">
+            <div class="col-12 col-md-4">
+              <div class="p-3 rounded border h-100">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="badge bg-primary rounded-pill">1</span><h3 class="h6 mb-0">Import Students</h3></div>
+                <p class="text-muted small mb-3">Upload your Excel or CSV file containing the student <strong>name</strong> column.</p>
+                <a href="students.html" class="btn btn-primary btn-sm"><i class="bi bi-people me-1"></i>Go to Students</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="p-3 rounded border h-100">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="badge bg-primary rounded-pill">2</span><h3 class="h6 mb-0">Set Up Template</h3></div>
+                <p class="text-muted small mb-3">Upload your PDF certificate design and configure where the name should appear.</p>
+                <a href="template.html" class="btn btn-primary btn-sm"><i class="bi bi-file-earmark-image me-1"></i>Go to Template</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="p-3 rounded border h-100">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="badge bg-primary rounded-pill">3</span><h3 class="h6 mb-0">Generate &amp; Download</h3></div>
+                <p class="text-muted small mb-3">Generate all certificates at once and download a single ZIP file containing one PDF per student.</p>
+                <a href="generate.html" class="btn btn-primary btn-sm"><i class="bi bi-arrow-down-circle me-1"></i>Go to Generate</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel mt-3">
+          <div class="panel-header">
+            <div>
+              <h2 class="h5 mb-1 section-title"><i class="bi bi-info-circle"></i><span>Tips</span></h2>
+            </div>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Use a <strong>PDF certificate template</strong> for the best print resolution.</li>
+            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Your Excel file only needs a <strong>name</strong> column now.</li>
+            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Set a <strong>max text width</strong> so long names wrap instead of overflowing the certificate.</li>
+            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i>Use the <strong>Preview</strong> button to confirm the certificate layout before full generation.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <div class="container-fluid px-3 px-lg-4">
+        <span>CertGen &mdash; Education Fair Certificate Generator</span>
+        <span>All processing is local &amp; private.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  (function () {
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem('certgen.state') || '{}'); } catch (e) {}
+    if (state.studentCount) document.getElementById('dash-student-count').textContent = state.studentCount;
+    if (state.templateReady) document.getElementById('dash-template-status').textContent = 'Yes';
+    if (state.lastGenCount) document.getElementById('dash-last-gen').textContent = state.lastGenCount;
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# OS / editor
+Thumbs.db
+.DS_Store
+.vs/
+*.log
+
+# Local personal / event data — do not commit
+PELAJAR TERBUKA PENGINAPAN & TIKET KAPAL PENERBANGAN BCNS 2026.xlsx

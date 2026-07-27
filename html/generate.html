@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate &amp; Download | Certificate Generator</title>
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    #progress-bar-wrap { height: 28px; }
+    #log-box { max-height: 260px; overflow-y: auto; font-size: 0.82rem; background: var(--admin-surface-soft, #f8fafc); border-radius: 6px; }
+  </style>
+</head>
+<body>
+<div class="admin-shell">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <a class="brand-mark" href="index.html" aria-label="Certificate Generator">
+        <span class="brand-icon"><i class="bi bi-award-fill"></i></span>
+        <span class="brand-copy">
+          <span class="brand-title">CertGen</span>
+          <span class="brand-subtitle">Education Fair</span>
+        </span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" href="index.html"><span class="nav-icon"><i class="bi bi-speedometer2"></i></span><span class="nav-text">Dashboard</span></a>
+      <a class="nav-link" href="students.html"><span class="nav-icon"><i class="bi bi-people"></i></span><span class="nav-text">Students</span></a>
+      <a class="nav-link" href="template.html"><span class="nav-icon"><i class="bi bi-file-earmark-image"></i></span><span class="nav-text">Certificate Template</span></a>
+      <a class="nav-link active" href="generate.html" aria-current="page"><span class="nav-icon"><i class="bi bi-arrow-down-circle"></i></span><span class="nav-text">Generate &amp; Download</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      <span class="sidebar-footer-text">Education Fair 2026</span>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <nav class="navbar admin-navbar navbar-expand bg-white">
+      <div class="container-fluid px-3 px-lg-4">
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-actions ms-auto">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+            <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="dashboard-content">
+      <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+          <div class="page-heading-copy">
+            <span class="page-icon"><i class="bi bi-arrow-down-circle"></i></span>
+            <div>
+              <p class="eyebrow mb-1">Step 3</p>
+              <h1 class="h3 mb-1">Generate &amp; Download</h1>
+              <p class="text-muted mb-0">Review your setup, generate all certificates, and download the ZIP.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel mt-3">
+          <div class="panel-header">
+            <div>
+              <h2 class="h5 mb-1 section-title"><i class="bi bi-check2-circle"></i><span>Readiness Check</span></h2>
+            </div>
+          </div>
+          <div class="p-3">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-circle text-muted" id="icon-students"></i><span>Students loaded: <strong id="val-students">—</strong></span></li>
+              <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-circle text-muted" id="icon-template"></i><span>Certificate template: <strong id="val-template">—</strong></span></li>
+              <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-circle text-muted" id="icon-settings"></i><span>Text placement settings: <strong id="val-settings">—</strong></span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel mt-3">
+          <div class="panel-header">
+            <div>
+              <h2 class="h5 mb-1 section-title"><i class="bi bi-gear-wide-connected"></i><span>Generate Certificates</span></h2>
+              <p class="text-muted mb-0">Certificates are generated in small batches to keep your browser responsive.</p>
+            </div>
+          </div>
+          <div class="p-3">
+            <div id="gen-alert" class="mb-3" style="display:none"></div>
+            <div class="mb-3" id="progress-bar-wrap">
+              <div class="progress h-100 rounded" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="progress-bar" style="width:0%">0%</div>
+              </div>
+            </div>
+            <p class="text-muted small mb-3" id="progress-label">Ready to generate.</p>
+            <div id="log-box" class="p-3 mb-3 d-none border">
+              <pre id="log-pre" class="mb-0" style="white-space:pre-wrap;"></pre>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-primary" id="btn-generate" type="button"><i class="bi bi-play-fill me-1"></i>Generate All Certificates</button>
+              <button class="btn btn-success d-none" id="btn-download" type="button"><i class="bi bi-download me-1"></i>Download ZIP</button>
+              <button class="btn btn-outline-secondary d-none" id="btn-reset" type="button"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <div class="container-fluid px-3 px-lg-4">
+        <span>CertGen &mdash; Education Fair Certificate Generator</span>
+        <span>All processing is local &amp; private.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script src="../assets/js/generate.js"></script>
+</body>
+</html>

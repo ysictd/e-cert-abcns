@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Template | Certificate Generator</title>
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    #preview-frame { width: 100%; height: 1040px; border: none; border-radius: 6px; background: #f0f0f0; }
+  </style>
+</head>
+<body>
+<div class="admin-shell">
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <a class="brand-mark" href="index.html" aria-label="Certificate Generator">
+        <span class="brand-icon"><i class="bi bi-award-fill"></i></span>
+        <span class="brand-copy">
+          <span class="brand-title">CertGen</span>
+          <span class="brand-subtitle">Education Fair</span>
+        </span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" href="index.html"><span class="nav-icon"><i class="bi bi-speedometer2"></i></span><span class="nav-text">Dashboard</span></a>
+      <a class="nav-link" href="students.html"><span class="nav-icon"><i class="bi bi-people"></i></span><span class="nav-text">Students</span></a>
+      <a class="nav-link active" href="template.html" aria-current="page"><span class="nav-icon"><i class="bi bi-file-earmark-image"></i></span><span class="nav-text">Certificate Template</span></a>
+      <a class="nav-link" href="generate.html"><span class="nav-icon"><i class="bi bi-arrow-down-circle"></i></span><span class="nav-text">Generate &amp; Download</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      <span class="sidebar-footer-text">Education Fair 2026</span>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <nav class="navbar admin-navbar navbar-expand bg-white">
+      <div class="container-fluid px-3 px-lg-4">
+        <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="adminSidebar" aria-expanded="true" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="navbar-actions ms-auto">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+            <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="dashboard-content">
+      <div class="container-fluid px-3 px-lg-4 py-4">
+        <div class="page-heading">
+          <div class="page-heading-copy">
+            <span class="page-icon"><i class="bi bi-file-earmark-image"></i></span>
+            <div>
+              <p class="eyebrow mb-1">Step 2</p>
+              <h1 class="h3 mb-1">Certificate Template</h1>
+              <p class="text-muted mb-0">Upload your PDF template and configure where the student name should appear.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-12 col-xl-5">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="h5 mb-1 section-title"><i class="bi bi-upload"></i><span>Upload PDF Template</span></h2>
+                  <p class="text-muted mb-0">Your finished certificate design as a single-page PDF.</p>
+                </div>
+              </div>
+              <div class="p-3">
+                <div id="pdf-drop-zone" class="border border-2 rounded p-4 text-center" style="cursor:pointer; border-style:dashed !important;">
+                  <i class="bi bi-file-earmark-pdf display-5 text-muted mb-2 d-block"></i>
+                  <p class="mb-1 fw-semibold">Drop PDF here or click to browse</p>
+                  <input type="file" id="pdf-input" accept=".pdf" class="d-none">
+                  <button type="button" class="btn btn-primary btn-sm mt-2" onclick="document.getElementById('pdf-input').click()">
+                    <i class="bi bi-folder2-open me-1"></i>Choose PDF
+                  </button>
+                </div>
+                <div id="pdf-file-info" class="mt-2 text-muted small d-none"></div>
+              </div>
+            </section>
+
+            <section class="panel mt-3">
+              <div class="panel-header">
+                <div>
+                  <h2 class="h5 mb-1 section-title"><i class="bi bi-fonts"></i><span>Name Placement</span></h2>
+                  <p class="text-muted mb-0">Coordinates are in PDF points from the bottom-left corner.</p>
+                </div>
+              </div>
+              <div class="p-3">
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label fw-semibold small" for="name-x">Name X (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="name-x" value="297" min="0">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label fw-semibold small" for="name-y">Name Y (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="name-y" value="310" min="0">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="name-max-width">Max text width (pt)</label>
+                  <input type="number" class="form-control form-control-sm" id="name-max-width" value="420" min="50">
+                  <div class="form-text">Long names wrap automatically when they exceed this width.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="name-font">Font</label>
+                  <select class="form-select form-select-sm" id="name-font">
+                    <option value="arial">Arial</option>
+                    <option value="century-gothic">Century Gothic</option>
+                    <option value="vivaldi">Vivaldi</option>
+                    <option value="times-new-roman">Times New Roman</option>
+                    <option value="cambria">Cambria</option>
+                  </select>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label fw-semibold small" for="name-font-size">Font size (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="name-font-size" value="28" min="6">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label fw-semibold small" for="name-line-height">Line height (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="name-line-height" value="34" min="6">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small" for="name-color">Name color (hex)</label>
+                  <div class="input-group input-group-sm">
+                    <input type="color" class="form-control form-control-color" id="name-color-picker" value="#1a1a1a" style="width:42px">
+                    <input type="text" class="form-control form-control-sm" id="name-color" value="#1a1a1a" maxlength="7">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Alignment</label>
+                  <div class="d-flex gap-2">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="align" id="align-left" value="left">
+                      <label class="form-check-label" for="align-left">Left</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="align" id="align-center" value="center" checked>
+                      <label class="form-check-label" for="align-center">Center</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="align" id="align-right" value="right">
+                      <label class="form-check-label" for="align-right">Right</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button class="btn btn-primary" id="btn-preview" type="button"><i class="bi bi-eye me-1"></i>Preview</button>
+                  <button class="btn btn-success" id="btn-save-template" type="button"><i class="bi bi-floppy me-1"></i>Save Settings</button>
+                </div>
+                <div id="template-alert" class="mt-2" style="display:none"></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-xl-7">
+            <section class="panel h-100">
+              <div class="panel-header">
+                <div>
+                  <h2 class="h5 mb-1 section-title"><i class="bi bi-eye"></i><span>Preview</span></h2>
+                  <p class="text-muted mb-0" id="preview-student-name">Using the first student name from your list.</p>
+                </div>
+              </div>
+              <div class="p-3">
+                <div id="preview-placeholder" class="text-center text-muted py-5">
+                  <i class="bi bi-file-earmark-pdf display-3 mb-3 d-block"></i>
+                  <p>Upload your PDF template and click <strong>Preview</strong> to see a sample certificate.</p>
+                </div>
+                <iframe id="preview-frame" class="d-none" title="Certificate preview"></iframe>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="admin-footer">
+      <div class="container-fluid px-3 px-lg-4">
+        <span>CertGen &mdash; Education Fair Certificate Generator</span>
+        <span>All processing is local &amp; private.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+<script src="../assets/js/template.js"></script>
+</body>
+</html>
