@@ -35,7 +35,7 @@
     }, 400);
   }
 
-  var liveInputIds = ["name-x", "name-y", "name-max-width", "name-font-size", "name-line-height", "name-color", "name-font"];
+  var liveInputIds = ["offset-x", "offset-y", "name-max-width", "name-font-size", "name-line-height", "name-color", "name-font"];
   liveInputIds.forEach(function (id) {
     var el = document.getElementById(id);
     if (el) {
@@ -44,9 +44,6 @@
     }
   });
   document.getElementById("name-color-picker").addEventListener("input", scheduleLivePreview);
-  document.querySelectorAll("input[name=\"align\"]").forEach(function (radio) {
-    radio.addEventListener("change", scheduleLivePreview);
-  });
 
   pdfDropZone.addEventListener("click", function () { pdfInput.click(); });
   pdfDropZone.addEventListener("dragover", function (e) { e.preventDefault(); pdfDropZone.classList.add("border-primary"); });
@@ -142,42 +139,76 @@
     return PDFLib.PDFDocument.load(templateArrayBuffer).then(function (pdfDoc) {
       pdfDoc.registerFontkit(fontkit);
       var page = pdfDoc.getPages()[0];
-      var color = hexToRgb(config.nameColor || "#1a1a1a");
 
       return loadFont(pdfDoc, config.fontId || "arial").then(function (font) {
-        page.drawText(studentName, {
-          x: getDrawX(config),
-          y: config.nameY,
-          size: config.nameFontSize,
-          lineHeight: config.nameLineHeight,
-          maxWidth: config.maxWidth,
-          wordBreaks: [" "],
-          font: font,
-          color: PDFLib.rgb(color.r, color.g, color.b)
-        });
-
+        drawCenteredName(page, font, studentName, config);
         return pdfDoc.save();
       });
     });
   }
 
-  function getDrawX(config) {
-    var maxWidth = config.maxWidth;
-    if (config.align === "left") return config.nameX;
-    if (config.align === "right") return config.nameX - maxWidth;
-    return config.nameX - (maxWidth / 2);
+  function wrapText(text, font, fontSize, maxWidth) {
+    var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return [""];
+
+    var lines = [];
+    var current = "";
+
+    words.forEach(function (word) {
+      var test = current ? current + " " + word : word;
+      if (font.widthOfTextAtSize(test, fontSize) > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    });
+
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function drawCenteredName(page, font, studentName, config) {
+    var size = page.getSize();
+    var fontSize = config.nameFontSize || 28;
+    var lineHeight = config.nameLineHeight || 34;
+    var maxWidth = Math.min(config.maxWidth || 420, size.width - 40);
+    var offsetX = config.offsetX || 0;
+    var offsetY = (config.offsetY !== undefined && config.offsetY !== null) ? config.offsetY : 20;
+    var color = hexToRgb(config.nameColor || "#1a1a1a");
+    var lines = wrapText(studentName, font, fontSize, maxWidth);
+
+    var blockHeight = lines.length === 1
+      ? fontSize
+      : ((lines.length - 1) * lineHeight) + fontSize;
+
+    var centerX = (size.width / 2) + offsetX;
+    var startY = (size.height / 2) + (blockHeight / 2) - fontSize + offsetY;
+
+    lines.forEach(function (line, index) {
+      var textWidth = font.widthOfTextAtSize(line, fontSize);
+      page.drawText(line, {
+        x: centerX - (textWidth / 2),
+        y: startY - (index * lineHeight),
+        size: fontSize,
+        font: font,
+        color: PDFLib.rgb(color.r, color.g, color.b)
+      });
+    });
   }
 
   function readConfig() {
+    var offsetXEl = document.getElementById("offset-x");
+    var offsetYEl = document.getElementById("offset-y");
     return {
-      nameX: parseFloat(document.getElementById("name-x").value) || 297,
-      nameY: parseFloat(document.getElementById("name-y").value) || 310,
+      offsetX: offsetXEl ? (parseFloat(offsetXEl.value) || 0) : 0,
+      offsetY: offsetYEl && offsetYEl.value !== "" ? parseFloat(offsetYEl.value) : 20,
       maxWidth: parseFloat(document.getElementById("name-max-width").value) || 420,
       nameFontSize: parseFloat(document.getElementById("name-font-size").value) || 28,
       nameLineHeight: parseFloat(document.getElementById("name-line-height").value) || 34,
       nameColor: document.getElementById("name-color").value || "#1a1a1a",
       fontId: document.getElementById("name-font").value || "arial",
-      align: (document.querySelector("input[name=\"align\"]:checked") || {}).value || "center"
+      autoCenter: true
     };
   }
 
@@ -185,16 +216,14 @@
     var config = null;
     try { config = JSON.parse(localStorage.getItem("certgen.textConfig") || "null"); } catch (e) {}
     if (!config) return;
-    setValue("name-x", config.nameX);
-    setValue("name-y", config.nameY);
+    setValue("offset-x", config.offsetX !== undefined ? config.offsetX : 0);
+    setValue("offset-y", config.offsetY !== undefined ? config.offsetY : 20);
     setValue("name-max-width", config.maxWidth);
     setValue("name-font-size", config.nameFontSize);
     setValue("name-line-height", config.nameLineHeight);
     setValue("name-color", config.nameColor);
     if (config.fontId) setValue("name-font", config.fontId);
     document.getElementById("name-color-picker").value = config.nameColor || "#1a1a1a";
-    var radio = document.querySelector("input[name=\"align\"][value=\"" + (config.align || "center") + "\"]");
-    if (radio) radio.checked = true;
   }
 
   function wireColorSync(pickerId, inputId) {

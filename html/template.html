@@ -58,7 +58,7 @@
             <div>
               <p class="eyebrow mb-1">Step 2</p>
               <h1 class="h3 mb-1">Certificate Template</h1>
-              <p class="text-muted mb-0">Upload your PDF template and configure where the student name should appear.</p>
+              <p class="text-muted mb-0">Upload your PDF template. Student names are auto-centered on the page.</p>
             </div>
           </div>
         </div>
@@ -88,19 +88,26 @@
             <section class="panel mt-3">
               <div class="panel-header">
                 <div>
-                  <h2 class="h5 mb-1 section-title"><i class="bi bi-fonts"></i><span>Name Placement</span></h2>
-                  <p class="text-muted mb-0">Coordinates are in PDF points from the bottom-left corner.</p>
+                  <h2 class="h5 mb-1 section-title"><i class="bi bi-fonts"></i><span>Name Style</span></h2>
+                  <p class="text-muted mb-0">Names start centered on the page. Use offsets to fine-tune the position.</p>
                 </div>
               </div>
               <div class="p-3">
+                <div class="alert alert-info py-2 small mb-3" role="status">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Default: centered, then shifted <strong>20 pt higher</strong>. Adjust the offsets if needed.
+                </div>
+
                 <div class="row g-2 mb-3">
                   <div class="col-6">
-                    <label class="form-label fw-semibold small" for="name-x">Name X (pt)</label>
-                    <input type="number" class="form-control form-control-sm" id="name-x" value="297" min="0">
+                    <label class="form-label fw-semibold small" for="offset-x">Horizontal offset (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="offset-x" value="0" step="1">
+                    <div class="form-text">+ moves right, − moves left</div>
                   </div>
                   <div class="col-6">
-                    <label class="form-label fw-semibold small" for="name-y">Name Y (pt)</label>
-                    <input type="number" class="form-control form-control-sm" id="name-y" value="310" min="0">
+                    <label class="form-label fw-semibold small" for="offset-y">Vertical offset (pt)</label>
+                    <input type="number" class="form-control form-control-sm" id="offset-y" value="20" step="1">
+                    <div class="form-text">+ moves up, − moves down</div>
                   </div>
                 </div>
 
@@ -137,24 +144,6 @@
                   <div class="input-group input-group-sm">
                     <input type="color" class="form-control form-control-color" id="name-color-picker" value="#1a1a1a" style="width:42px">
                     <input type="text" class="form-control form-control-sm" id="name-color" value="#1a1a1a" maxlength="7">
-                  </div>
-                </div>
-
-                <div class="mb-3">
-                  <label class="form-label fw-semibold small">Alignment</label>
-                  <div class="d-flex gap-2">
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="align" id="align-left" value="left">
-                      <label class="form-check-label" for="align-left">Left</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="align" id="align-center" value="center" checked>
-                      <label class="form-check-label" for="align-center">Center</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="align" id="align-right" value="right">
-                      <label class="form-check-label" for="align-right">Right</label>
-                    </div>
                   </div>
                 </div>
 

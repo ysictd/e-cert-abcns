@@ -58,7 +58,14 @@
               <p class="text-muted mb-0">Bulk certificate generator for Education Fair participation.</p>
             </div>
           </div>
+          <div class="heading-actions">
+            <button class="btn btn-outline-danger btn-sm" type="button" id="btn-clear-data">
+              <i class="bi bi-trash3 me-1"></i>Clear Saved Data
+            </button>
+          </div>
         </div>
+
+        <div id="clear-alert" class="mt-3" style="display:none"></div>
 
         <section class="row g-3 mt-1" aria-label="Status metrics">
           <div class="col-12 col-sm-6 col-xl-4">
@@ -145,11 +152,36 @@
 <script src="../assets/js/main.js"></script>
 <script>
   (function () {
-    var state = {};
-    try { state = JSON.parse(localStorage.getItem('certgen.state') || '{}'); } catch (e) {}
-    if (state.studentCount) document.getElementById('dash-student-count').textContent = state.studentCount;
-    if (state.templateReady) document.getElementById('dash-template-status').textContent = 'Yes';
-    if (state.lastGenCount) document.getElementById('dash-last-gen').textContent = state.lastGenCount;
+    function refreshMetrics() {
+      var state = {};
+      try { state = JSON.parse(localStorage.getItem('certgen.state') || '{}'); } catch (e) {}
+      document.getElementById('dash-student-count').textContent = state.studentCount || 0;
+      document.getElementById('dash-template-status').textContent = state.templateReady ? 'Yes' : 'No';
+      document.getElementById('dash-last-gen').textContent = state.lastGenCount || '—';
+    }
+
+    refreshMetrics();
+
+    document.getElementById('btn-clear-data').addEventListener('click', function () {
+      var confirmed = window.confirm(
+        'Clear all saved data?\n\nThis will remove:\n• Imported student list\n• Template settings\n• Uploaded PDF template\n• Generation status\n\nThis cannot be undone.'
+      );
+      if (!confirmed) return;
+
+      localStorage.removeItem('certgen.students');
+      localStorage.removeItem('certgen.textConfig');
+      localStorage.removeItem('certgen.state');
+      sessionStorage.removeItem('certgen.templatePdf');
+
+      refreshMetrics();
+
+      var alertBox = document.getElementById('clear-alert');
+      alertBox.style.display = '';
+      alertBox.innerHTML =
+        '<div class="alert alert-success alert-dismissible fade show mb-0" role="alert">' +
+        'Saved data cleared. You can start a fresh certificate batch.' +
+        '<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>';
+    });
   })();
 </script>
 </body>
